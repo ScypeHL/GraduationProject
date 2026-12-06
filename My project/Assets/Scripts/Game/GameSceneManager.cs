@@ -20,8 +20,8 @@ public class GameSceneManager : MonoBehaviour
 
     private void Start()
     {
+        SceneManager.LoadSceneAsync("Village", LoadSceneMode.Additive);
         activeScene = "Village";
-        //SceneManager.LoadSceneAsync(activeScene, LoadSceneMode.Additive);
     }
 
     public void ExecuteTransition(string dest) 
@@ -40,6 +40,7 @@ public class GameSceneManager : MonoBehaviour
                 player.transform.position = new Vector3(-2, 1.2f, -4);
                 break;
             case "Garden":
+                player.transform.position = new Vector3(0, 1.2f, 0);
                 break;
             case "Castle":
                 break;
@@ -48,7 +49,6 @@ public class GameSceneManager : MonoBehaviour
                 break;
         }
         player.GetComponent<NavMeshAgent>().enabled = true;
-        SceneManager.SetActiveScene(SceneManager.GetSceneByName(dest));
     }
 
     public IEnumerator Transition(string dest) 
@@ -58,6 +58,7 @@ public class GameSceneManager : MonoBehaviour
         {
             yield return new WaitForSeconds(0.4f);
         }
+        SceneManager.SetActiveScene(SceneManager.GetSceneByName(dest));
         load = null;
         unload = null;
         //player.transform.position = Vector3.zero;

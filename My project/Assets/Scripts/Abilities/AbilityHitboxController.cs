@@ -22,6 +22,7 @@ public class AbilityHitboxController : MonoBehaviour
 
     [SerializeField] GameObject markerObject;
     GameObject marker;
+    float angle;
 
     private void Awake()
     {
@@ -74,6 +75,8 @@ public class AbilityHitboxController : MonoBehaviour
         {
             ability = get_ability(id);
             animate.play_attack((AttackType)id);
+            character.transform.rotation = Quaternion.Euler(0, -angle + 90, 0);
+            gameObject.transform.localRotation = Quaternion.Euler(0, 0, 0);
 
             abilities.set_cooldown_remain(ability);
             collider.size = new Vector3(ability.w, collider.size.y, ability.h);
@@ -90,7 +93,6 @@ public class AbilityHitboxController : MonoBehaviour
     public void show_marker(int id) 
     {
         Vector3 diff = MouseInput.instance.mouseInputPos - character.transform.position;
-        float angle;
         angle = Mathf.Atan2(diff.z, diff.x);
         angle = angle / Mathf.PI * 180;
 
@@ -98,7 +100,6 @@ public class AbilityHitboxController : MonoBehaviour
         //markerObject.transform.localRotation = rotation;
         //hitboxMarker.transform.Rotate(0, 0, rotation.z, Space.Self);
         gameObject.transform.rotation = Quaternion.Euler(0, -angle + 90, 0);
-        print(angle);
 
         ability = get_ability(id);
         marker.gameObject.SetActive(true);
@@ -119,7 +120,7 @@ public class AbilityHitboxController : MonoBehaviour
         enemycharacter = collision.gameObject.GetComponent<Character>();
         if (collision.gameObject.GetComponent<PlayerInputs>() == null) 
         { 
-            enemycharacter.TakeDamage(character, ability.damageScale + ability.damageScaleUpgrade * (ability.level - 1));
+            enemycharacter.TakeDamage(character, ability.damageScale);
         }
         collider.enabled = false;
     }

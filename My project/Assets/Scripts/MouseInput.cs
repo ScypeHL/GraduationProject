@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,9 @@ public class MouseInput : MonoBehaviour
     public GameObject moveMarker;
     AnimatorStateInfo animState;
     public float time;
+
+    [SerializeField]CinemachineFollow cam;
+    public bool fixedCam = true;
 
     void Start() 
     { 
@@ -31,6 +35,21 @@ public class MouseInput : MonoBehaviour
         {
             mouseInputPos = hit.point;
         }
+
+        if (!fixedCam) adjust_camera();
+    }
+
+    private void adjust_camera() 
+    {
+        int adjustement = 5;
+        if(-mouseN.y > 0.5f ^ -mouseN.y < -0.5f) cam.FollowOffset.x += -mouseN.y / adjustement;
+        if(-mouseN.x > 0.5f ^ -mouseN.x < -0.5f) cam.FollowOffset.z += mouseN.x / adjustement;
+    }
+
+    public void reset_camera() 
+    {
+        cam.FollowOffset.x = 4.06f;
+        cam.FollowOffset.z = -4.16f;
     }
 
     private bool is_playing()

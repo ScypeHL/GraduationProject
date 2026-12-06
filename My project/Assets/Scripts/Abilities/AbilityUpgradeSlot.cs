@@ -16,7 +16,7 @@ public class AbilityUpgradeSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
     public bool isUpgraded;
     [SerializeField] TextMeshProUGUI underlineText;
     [SerializeField] DetailPanelController detailPanel;
-    Ability ability;
+    public Ability ability;
     [SerializeField] int id;
     public UpgradeType type;
 
@@ -45,7 +45,7 @@ public class AbilityUpgradeSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
         {
             if (type == UpgradeType.BASIC)
             {
-                ability.level++;
+                ability.level_up();
                 underlineText.text = "Level " + ability.level;
             }
             else if (type == UpgradeType.ADVANCED)

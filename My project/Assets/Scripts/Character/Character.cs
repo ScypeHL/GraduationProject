@@ -178,6 +178,7 @@ public class Character : MonoBehaviour
             isDead = true;
             character.AddToStats(StatsType.XP, GetStats(StatsType.XP).value);
             GetComponent<CharacterDeathHandler>().Disable();
+            Destroy(gameObject, 2f);
         }
     }
 
@@ -189,22 +190,34 @@ public class Character : MonoBehaviour
 
     public void add_xp(Character target)
     {
-        statsGroup.statsValue[(int)StatsType.XP].value += target.statsGroup.statsValue[(int)StatsType.XP].value;
-        if (GetStats(StatsType.XP).value > GetStats(StatsType.XP).maxValue) 
+        for(int i = 0; i < 100; i++)
         {
-            statsGroup.statsValue[(int)StatsType.XP].value = 0;
+            if (statsGroup.statsValue[(int)StatsType.XP].value - 100 < 0) 
+            {
+                statsGroup.statsValue[(int)StatsType.XP].value = 0;
+                return;
+            }
+            statsGroup.statsValue[(int)StatsType.XP].value += target.statsGroup.statsValue[(int)StatsType.XP].value;
+            if (GetStats(StatsType.XP).value > GetStats(StatsType.XP).maxValue)
+            {
+                statsGroup.statsValue[(int)StatsType.XP].value -= 100;
+            }
         }
     }
 
     public void add_xp(int value)
     {
         statsGroup.statsValue[(int)StatsType.XP].value += value;
-        if (GetStats(StatsType.XP).value > GetStats(StatsType.XP).maxValue)
+        for(int i = 0; i < 20; i++)
         {
-            statsGroup.statsValue[(int)StatsType.XP].value -= 100;
-            statsGroup.statsValue[(int)StatsType.XP].maxValue += 20;
-            statsGroup.statsValue[(int)StatsType.Level].value++;
-            statsGroup.statsValue[(int)StatsType.UpgradePoint].value++;
+            if (statsGroup.statsValue[(int)StatsType.XP].value - 100 < 0) break;
+            if (GetStats(StatsType.XP).value > GetStats(StatsType.XP).maxValue)
+            {
+                statsGroup.statsValue[(int)StatsType.XP].value -= 100;
+                statsGroup.statsValue[(int)StatsType.XP].maxValue += 20;
+                statsGroup.statsValue[(int)StatsType.Level].value++;
+                statsGroup.statsValue[(int)StatsType.UpgradePoint].value++;
+            }
         }
     }
 

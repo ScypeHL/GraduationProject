@@ -54,8 +54,14 @@ public class PlayerInputs : MonoBehaviour
             MouseInput.instance.moveMarker.transform.position = MouseInput.instance.mouseInputPos;
         }
 
+        if (Input.GetKeyDown(KeyCode.V)) 
+        { 
+            MouseInput.instance.fixedCam = !MouseInput.instance.fixedCam; 
+            if (MouseInput.instance.fixedCam == true) MouseInput.instance.reset_camera(); 
+        }
+
         if (Input.GetKey(KeyCode.Q)) { hitbox.show_marker(1); abilityTrigger = true; }
-        if (Input.GetKey(KeyCode.W)) //{ hitbox.show_marker(1); }
+        if (Input.GetKey(KeyCode.W)) { hitbox.show_marker(1); }
         if (Input.GetKey(KeyCode.E)) { hitbox.show_marker(3); abilityTrigger = true; }
         if (Input.GetKey(KeyCode.R)) { hitbox.show_marker(4); abilityTrigger = true; }
 

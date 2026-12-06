@@ -11,6 +11,7 @@ public class UIPanelManager : MonoBehaviour
     [SerializeField] GameObject merchantPanel;
     public GameObject textBubble;
     [SerializeField] InventoryGrid invGrid;
+    [SerializeField] InventoryGrid merchantGrid;
     public GameObject detailPanel;
     
     public static UIPanelManager instance;
@@ -27,18 +28,30 @@ public class UIPanelManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.I)) { OpenInventoryPanel(); }
         if (Input.GetKeyDown(KeyCode.K)) { OpenStatPanel(); }
         if (Input.GetKeyDown(KeyCode.L)) { OpenQuestPanel(); }
+        if (Input.GetKeyDown(KeyCode.N)) { OpenMerchantPanel(); }
     }
 
-    public void OpenInventoryPanel() { invPanel.SetActive(!invPanel.activeInHierarchy); questPanel.SetActive(false); invGrid.activationTrigger = !invGrid.activationTrigger; }
+    public void OpenInventoryPanel() { invPanel.SetActive(!invPanel.activeInHierarchy); questPanel.SetActive(false); invGrid.activationTrigger = !invGrid.activationTrigger; merchantPanel.SetActive(false); }
     public void OpenStatPanel() { statPanel.SetActive(!statPanel.activeInHierarchy); }
     public void OpenQuestPanel() { questPanel.SetActive(!questPanel.activeInHierarchy); invPanel.SetActive(false); }
     public void OpenTextBubble() { textBubble.SetActive(!textBubble.activeInHierarchy); }
-    public void OpenMerchantPanel() { merchantPanel.SetActive(!merchantPanel.activeInHierarchy); invPanel.SetActive(false); questPanel.SetActive(false); }
+    public void OpenMerchantPanel() { merchantPanel.SetActive(!merchantPanel.activeInHierarchy); invPanel.SetActive(false); questPanel.SetActive(false); merchantGrid.activationTrigger = !merchantGrid.activationTrigger; }
 
     public void OpenRightClickMenu() 
     {
-        if (!invGrid.activationTrigger) return;
-        if (invGrid.state == InventoryGridState.DEFAULT)
+        if (invGrid.activationTrigger)
+        {
+            execute_right_click(invGrid);
+        }
+        if (merchantGrid.activationTrigger) 
+        {
+            execute_right_click(merchantGrid);
+        }
+    }
+
+    public void execute_right_click(InventoryGrid grid) 
+    {
+        if (grid.state == InventoryGridState.DEFAULT)
         {/*
             if (invGrid.weaponCell.GetComponent<GridCellComponent>().interact()) 
             {
@@ -46,15 +59,16 @@ public class UIPanelManager : MonoBehaviour
                 rightClickMenu.transform.position = new Vector3(Input.mousePosition.x + 96, Input.mousePosition.y - 24, 0);
                 rightClickMenu.SetActive(true);
             }*/
-            if (invGrid.is_there_item(Input.mousePosition))
+            if (grid.is_there_item(Input.mousePosition))
             {
-                invGrid.state = InventoryGridState.RIGHT_CLICK;
+                grid.state = InventoryGridState.RIGHT_CLICK;
                 rightClickMenu.transform.position = new Vector3(Input.mousePosition.x + 96, Input.mousePosition.y - 24, 0);
                 rightClickMenu.SetActive(true);
             }
         }
-        else { invGrid.state = InventoryGridState.DEFAULT; rightClickMenu.SetActive(false); }
+        else { grid.state = InventoryGridState.DEFAULT; rightClickMenu.SetActive(false); }
     }
+
     public void CloseRightClickMenu() 
     {
         invGrid.state = InventoryGridState.DEFAULT;

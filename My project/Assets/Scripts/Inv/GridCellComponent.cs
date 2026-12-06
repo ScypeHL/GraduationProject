@@ -11,22 +11,9 @@ public enum CellType
 public class GridCellComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public bool isOccupied = false;
-    bool isMouseHoverinOnto = false;
+    public bool isHovering = false;
     public CellType type;
     public InventoryItem item;
-    InventoryGrid grid;
-    GridCellComponent self;
-
-    private void Start()
-    {
-        grid = FindAnyObjectByType<InventoryGrid>();
-        self = GetComponent<GridCellComponent>();
-    }
-
-    private void Update()
-    {
-
-    }
 
     public void apply_item_stats() 
     {
@@ -54,16 +41,16 @@ public class GridCellComponent : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        isMouseHoverinOnto = true;
+        isHovering = true;
     }
 
     public bool interact() 
     {
-        return isMouseHoverinOnto;
+        return isHovering;
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        isMouseHoverinOnto = false;
+        isHovering = false;
     }
 }

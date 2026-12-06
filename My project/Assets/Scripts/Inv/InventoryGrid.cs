@@ -11,7 +11,7 @@ public enum InventoryGridState
     RIGHT_CLICK
 }
 
-public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class InventoryGrid : MonoBehaviour
 {
     const float SPRITE_WIDTH = 64f;
     const float SPRITE_HEIGHT = 64f;
@@ -75,8 +75,11 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
                 selectedCell = GetCellPos(Input.mousePosition);
                 if (selectedItem == null)
                 {
-                    selectedItem = PickUpItem(selectedCell.x, selectedCell.y);
-                    selectedItemRect = selectedItem.GetComponent<RectTransform>();
+                    if (itemMap[selectedCell.x, selectedCell.y] != null)
+                    {
+                        selectedItem = PickUpItem(selectedCell.x, selectedCell.y);
+                        selectedItemRect = selectedItem.GetComponent<RectTransform>();
+                    }
                 }
                 else
                 {
@@ -142,9 +145,13 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public bool is_there_item(Vector3 mousePosition) 
     {
-        if (armorCell.GetComponent<GridCellComponent>().item != null) { selectedEquipCell = armorCell.GetComponent<GridCellComponent>(); return true; }
-        else if (hoodCell.GetComponent<GridCellComponent>().item != null) { selectedEquipCell = hoodCell.GetComponent<GridCellComponent>(); return true; }
-        else if (weaponCell.GetComponent<GridCellComponent>().item != null) { selectedEquipCell = weaponCell.GetComponent<GridCellComponent>(); return true; }
+        GridCellComponent gridCell;
+        gridCell = armorCell.GetComponent<GridCellComponent>();
+        if (armorCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
+        gridCell = hoodCell.GetComponent<GridCellComponent>();
+        if (hoodCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
+        gridCell = weaponCell.GetComponent<GridCellComponent>();
+        if (weaponCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
         else 
         {
             Vector2Int cell = GetCellPos(Input.mousePosition);
@@ -192,7 +199,6 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             }
         }
         selectedItem = null;
-        state = InventoryGridState.DEFAULT;
         UIPanelManager.instance.OpenRightClickMenu();
     }
 
@@ -215,6 +221,6 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         }
     }
 
-    public void OnPointerEnter(PointerEventData eventData){activationTrigger = true;}
-    public void OnPointerExit(PointerEventData eventData){activationTrigger = false;}
+    //public void OnPointerEnter(PointerEventData eventData){activationTrigger = true;}
+    //public void OnPointerExit(PointerEventData eventData){activationTrigger = false;}
 }

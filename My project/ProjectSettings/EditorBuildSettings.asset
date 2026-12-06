@@ -17,5 +17,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Bridges.unity
     guid: 702c3fa6c9bff99418d2d1344a7cdd8d
+  - enabled: 1
+    path: Assets/Scenes/Garden.unity
+    guid: 8b71a35dec3d064458d1218e714421e9
+  - enabled: 1
+    path: Assets/Scenes/Castle.unity
+    guid: bb0f596003b0fcb43bdd21a29afc55a4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

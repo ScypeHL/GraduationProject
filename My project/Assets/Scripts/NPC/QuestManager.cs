@@ -69,7 +69,7 @@ public class QuestManager : MonoBehaviour
         arc1quests.Add(new Quest(
             "Searching the Hero!", 
             "Look for the Hero", 
-            120,
+            1000,
             null));
        
         arc1quests.Add(new Quest(

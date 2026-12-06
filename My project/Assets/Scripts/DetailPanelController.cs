@@ -7,7 +7,10 @@ public class DetailPanelController : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] TextMeshProUGUI description;
+    [SerializeField] TextMeshProUGUI damageScale;
+    [SerializeField] TextMeshProUGUI cooldown;
 
+    [SerializeField] GameObject image;
     [SerializeField] GameObject statsPanel;
     [SerializeField] GameObject hud;
     [SerializeField] InventoryGrid invGrid;
@@ -35,8 +38,10 @@ public class DetailPanelController : MonoBehaviour
             {
                 show();
                 AbilityUpgradeSlot temp = comps[i].GetComponent<AbilityUpgradeSlot>();
-                title.text = temp.title;
-                description.text = temp.description;
+                title.text = temp.ability.name;
+                description.text = temp.ability.description;
+                damageScale.text = "Damage Scale: " + temp.ability.damageScale.ToString();
+                cooldown.text = "Cooldown: " + temp.ability.cooldown.ToString();
                 move_panel();
                 return;
             }
@@ -53,28 +58,24 @@ public class DetailPanelController : MonoBehaviour
                 return;
             }
         }
+        else { hide(); }
         hide();
     }
 
     public void move_panel() 
     {
         Vector3 temp = new Vector3(Input.mousePosition.x + 170, Input.mousePosition.y + 150, gameObject.transform.position.z);
-        gameObject.transform.position = temp;
+        image.transform.position = temp; 
     }
 
     public void hide() 
     {
-        gameObject.GetComponent<CanvasRenderer>().SetAlpha(0);
-        description.GetComponent<CanvasRenderer>().SetAlpha(0);
-        title.GetComponent<CanvasRenderer>().SetAlpha(0);
-        gameObject.transform.position = new Vector3(1920, 1080, 0);
+        image.SetActive(false);
     }
 
     public void show()
     {
-        gameObject.GetComponent<CanvasRenderer>().SetAlpha(1f);
-        description.GetComponent<CanvasRenderer>().SetAlpha(1f);
-        title.GetComponent<CanvasRenderer>().SetAlpha(1f);
+        image.SetActive(true);
     }
 
     public Character get_character() 

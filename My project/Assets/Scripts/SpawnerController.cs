@@ -20,7 +20,7 @@ public class SpawnerController : MonoBehaviour
                 new Vector3(transform.position.x + Random.Range(-rangeWindow, rangeWindow), 
                             transform.position.y, 
                             transform.position.z + Random.Range(-rangeWindow, rangeWindow)),
-                Quaternion.identity);
+                Quaternion.identity, transform);
             newEnemy.name = "Bee";
         }
     }

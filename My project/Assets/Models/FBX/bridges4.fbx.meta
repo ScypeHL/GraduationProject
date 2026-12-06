@@ -5,6 +5,26 @@ ModelImporter:
   internalIDToNameTable: []
   externalObjects:
   - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GrassGroundMaterial
+    second: {fileID: 2100000, guid: 3bb11a3c37203a54b85f176cc5fbbaa5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TreeMaterial
+    second: {fileID: 2100000, guid: a831bbdd7d3fabb4d8f57d80411a0092, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WallMaterial
+    second: {fileID: 2100000, guid: 0526153a3bfe4684aa3d39e6670adda5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WaterMaterial
+    second: {fileID: 2100000, guid: cf610c02bf410bd4187e43cf9fb0d9cc, type: 2}
+  - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: grass3
