@@ -93,9 +93,11 @@ MonoBehaviour:
   type: 2
   name: Demonic Sword
   description: A sword forged with blood and hatred always knows the way to death!
+  prizetag: 30
   attack: 30
   health: 20
   defence: 0
   attack_speed: 0.1
   movement_speed: 1
   isHovering: 0
+  isPurchasable: 0

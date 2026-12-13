@@ -1,17 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
 using Unity.VisualScripting;
 using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public enum InventoryGridState 
+public enum GridState 
 {
     DEFAULT,
     RIGHT_CLICK
 }
 
-public class InventoryGrid : MonoBehaviour
+public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     const float SPRITE_WIDTH = 64f;
     const float SPRITE_HEIGHT = 64f;
@@ -20,6 +21,7 @@ public class InventoryGrid : MonoBehaviour
     int GRID_HEIGHT = 5;
 
     public bool activationTrigger;
+    bool highlightTrigger;
 
     RectTransform rectTransform;
     Vector2 mouseGridPos;
@@ -29,20 +31,22 @@ public class InventoryGrid : MonoBehaviour
     InventoryItem selectedItem;
     RectTransform selectedItemRect;
 
-    public InventoryGridState state = InventoryGridState.DEFAULT;
+    public GridState state = GridState.DEFAULT;
 
     public GameObject armorCell;
     public GameObject weaponCell;
     public GameObject hoodCell;
+    bool isUniqueCellsExist = true;
     GridCellComponent selectedEquipCell;
 
-    public InventoryItem[,] itemMap;
+    public InventoryItem[,] itemMap = null;
     public List<GameObject> itemPrefab;
 
 
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
+        if (armorCell == null) isUniqueCellsExist = false;
     }
 
     private void Start()
@@ -50,24 +54,26 @@ public class InventoryGrid : MonoBehaviour
         highlight.SetParent(rectTransform);
 
         InitGrid(GRID_WIDTH, GRID_HEIGHT);
-        GameObject itemTest = Instantiate(itemPrefab[0]);
-        InventoryItem inventoryItemTest = itemTest.GetComponent<InventoryItem>();
-        PlaceItem(inventoryItemTest, 3, 2);
 
-        GameObject itemTest2 = Instantiate(itemPrefab[1]);
-        InventoryItem inventoryItemTest2 = itemTest2.GetComponent<InventoryItem>();
-        PlaceItem(inventoryItemTest2, 1, 1);
+        for (int i = 0; i < itemPrefab.Count; i++) 
+        {
+            GameObject prefab = Instantiate(itemPrefab[i]);
+            InventoryItem item = prefab.GetComponent<InventoryItem>();
+            PlaceItem(item, i + 1, 0);
+        }
     }
 
     private void Update()
     {
-        if (activationTrigger && state == InventoryGridState.DEFAULT)
+        if (activationTrigger && state == GridState.DEFAULT)
         {
-
-            highlight.localPosition = new Vector3(
-                ((int)((Input.mousePosition.x - rectTransform.position.x) / SPRITE_WIDTH)) * SPRITE_HEIGHT,
-                ((int)((Input.mousePosition.y - rectTransform.position.y) / SPRITE_HEIGHT)) * SPRITE_HEIGHT, 
-                highlight.localPosition.z);
+            if (highlightTrigger)
+            {
+                highlight.localPosition = new Vector3(
+                    ((int)((Input.mousePosition.x - rectTransform.position.x) / SPRITE_WIDTH)) * SPRITE_HEIGHT,
+                    ((int)((Input.mousePosition.y - rectTransform.position.y) / SPRITE_HEIGHT)) * SPRITE_HEIGHT,
+                    highlight.localPosition.z);
+            }
 
             if (selectedItemRect != null) { selectedItemRect.position = Input.mousePosition; }
             if (Input.GetMouseButtonDown(0))
@@ -136,6 +142,19 @@ public class InventoryGrid : MonoBehaviour
         }
     }
 
+    public void StackItem(InventoryItem item)
+    {
+        PlaceItem(item, 0, 0);
+        
+        for (int w = 0; w < GRID_WIDTH; w++) 
+        {
+            for (int h = 0; h < GRID_HEIGHT; h++) 
+            {
+                print(itemMap[w, h]);
+            }
+        }
+    }
+
     private bool IsWithinBoundry(int x, int y)
     {
         if (x < 0 || y < 0) return false;
@@ -145,36 +164,48 @@ public class InventoryGrid : MonoBehaviour
 
     public bool is_there_item(Vector3 mousePosition) 
     {
-        GridCellComponent gridCell;
-        gridCell = armorCell.GetComponent<GridCellComponent>();
-        if (armorCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
-        gridCell = hoodCell.GetComponent<GridCellComponent>();
-        if (hoodCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
-        gridCell = weaponCell.GetComponent<GridCellComponent>();
-        if (weaponCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
-        else 
+        Vector2Int cell = GetCellPos(Input.mousePosition);
+        if (isUniqueCellsExist)
         {
-            Vector2Int cell = GetCellPos(Input.mousePosition);
+            GridCellComponent gridCell;
+            gridCell = armorCell.GetComponent<GridCellComponent>();
+            if (armorCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
+            gridCell = hoodCell.GetComponent<GridCellComponent>();
+            if (hoodCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
+            gridCell = weaponCell.GetComponent<GridCellComponent>();
+            if (weaponCell != null && gridCell.item != null && gridCell.isHovering) { selectedEquipCell = gridCell; return true; }
+
             if (!IsWithinBoundry(cell.x, cell.y)) { return false; }
             if (itemMap[cell.x, cell.y] != null) { selectedCell = GetCellPos(Input.mousePosition); return true; }
             else { return false; }
         }
+
+        if (!IsWithinBoundry(cell.x, cell.y)) { return false; }
+        if (itemMap[cell.x, cell.y] != null) { selectedCell = GetCellPos(Input.mousePosition); return true; }
+        else { return false; }
     }
 
     public void equip_item() 
     {
-        selectedItem = PickUpItem(selectedCell.x, selectedCell.y);
-        selectedItemRect = selectedItem.GetComponent<RectTransform>();
+        selectedItem = itemMap[selectedCell.x, selectedCell.y];
+        if (selectedItem.type == CellType.POTION) return;
         set_cell_type(selectedItem);
 
-        selectedItemRect.transform.position = new Vector3
-            (selectedEquipCell.transform.position.x, 
+        if (!selectedEquipCell.isOccupied)
+        {
+            selectedItem = PickUpItem(selectedCell.x, selectedCell.y);
+            selectedItemRect = selectedItem.GetComponent<RectTransform>();
+
+            selectedItemRect.transform.position = new Vector3
+            (selectedEquipCell.transform.position.x,
             selectedEquipCell.transform.position.y,
             1);
-        
-        selectedEquipCell.item = selectedItem;
-        selectedEquipCell.apply_item_stats();
-        print(selectedEquipCell.item);
+
+            selectedEquipCell.item = selectedItem;
+            selectedEquipCell.apply_item_stats();
+            selectedEquipCell.isOccupied = true;
+            print(selectedEquipCell.item);
+        }
 
         selectedItem = null;
         selectedItemRect = null;
@@ -183,6 +214,7 @@ public class InventoryGrid : MonoBehaviour
 
     public void unequip_item()
     {
+        if (selectedItem.type == CellType.POTION) return;
         for (int h = 0; h < GRID_HEIGHT; h++) 
         {
             for (int w = 0; w < GRID_WIDTH; w++)
@@ -193,8 +225,9 @@ public class InventoryGrid : MonoBehaviour
                     selectedItem = selectedEquipCell.item;
                     selectedEquipCell.remove_item_stats();
                     selectedEquipCell.item = null;
+                    selectedEquipCell.isOccupied = false;
                     PlaceItem(selectedItem, w, h);
-                    return;
+                    break;
                 }
             }
         }
@@ -221,6 +254,24 @@ public class InventoryGrid : MonoBehaviour
         }
     }
 
-    //public void OnPointerEnter(PointerEventData eventData){activationTrigger = true;}
-    //public void OnPointerExit(PointerEventData eventData){activationTrigger = false;}
+    public void use_potion() 
+    {
+        selectedItem = itemMap[selectedCell.x, selectedCell.y];
+        if (selectedItem.type == CellType.POTION) 
+        { 
+            Stats health = PlayerInputs.instance.gameObject.GetComponent<Character>().statsGroup.statsValue[(int)StatsType.Health];
+            if (health.value + selectedItem.health > health.maxValue) health.value = health.maxValue;
+            else health.value += selectedItem.health;
+            Destroy(selectedItem.gameObject);
+            itemMap[selectedCell.x, selectedCell.y] = null;
+        }
+    }
+
+    public GameObject get_child(int index) 
+    {
+        return gameObject.transform.GetChild(index + 1).gameObject;
+    }
+
+    public void OnPointerEnter(PointerEventData eventData){ highlightTrigger = true; }
+    public void OnPointerExit(PointerEventData eventData){ highlightTrigger = false; }
 }

@@ -5,7 +5,8 @@ public enum CellType
 {
     ARMOUR,
     HOOD,
-    WEAPON
+    WEAPON,
+    POTION
 }
 
 public class GridCellComponent : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler

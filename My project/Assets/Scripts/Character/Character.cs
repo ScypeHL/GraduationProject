@@ -178,7 +178,6 @@ public class Character : MonoBehaviour
             isDead = true;
             character.AddToStats(StatsType.XP, GetStats(StatsType.XP).value);
             GetComponent<CharacterDeathHandler>().Disable();
-            Destroy(gameObject, 2f);
         }
     }
 

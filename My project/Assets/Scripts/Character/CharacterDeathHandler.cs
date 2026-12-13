@@ -37,7 +37,7 @@ public class CharacterDeathHandler : MonoBehaviour
         agent.isStopped = !state;
         agent.enabled = state;
 
-        if (enemyAI != null) { enemyAI.enabled = state; }
+        if (enemyAI != null) { enemyAI.enabled = state; Destroy(gameObject, 2f); }
         collider.enabled = state;
 
         if (playerInputs != null)
@@ -49,6 +49,6 @@ public class CharacterDeathHandler : MonoBehaviour
         }
 
         if (deathScreen != null) { deathScreen.SetActive(!state); }
-        if (character != null & state == true) { character.Restore(); }
+        if (character != null & state == true) { character.Restore(); transform.GetChild(0).GetComponent<Animator>().ResetControllerState(true); }
     }
 }

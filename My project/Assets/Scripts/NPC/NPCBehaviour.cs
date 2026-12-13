@@ -4,13 +4,14 @@ using System;
 using System.IO;
 using System.Text;
 using Unity.VisualScripting.FullSerializer;
+using System.Collections.Generic;
 
 public class NPCBehaviour : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI text; 
     [HideInInspector] public bool isInteracting = false;
     public int index = 0;
-    public int questHoldingID;
+    public List<int> questHoldingID;
 
     [SerializeField] string path;
     private string file;
@@ -53,10 +54,7 @@ public class NPCBehaviour : MonoBehaviour
 
     public void trigger_new_quest() 
     {
-        if (questHoldingID >= 0) 
-        {
-            QuestManager.instance.end_quest(questHoldingID);
-        }
+        QuestManager.instance.end_quest(questHoldingID);
     }
 
 }

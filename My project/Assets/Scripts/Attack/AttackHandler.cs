@@ -4,6 +4,7 @@ using static Animate;
 
 public class AttackHandler : MonoBehaviour
 {
+    [SerializeField] GameObject projectile;
     [SerializeField] float attackRange = 4f;
     [SerializeField] float attackTime = 2f;
     float attackTimer;
@@ -49,16 +50,26 @@ public class AttackHandler : MonoBehaviour
         float distance = Vector3.Distance(transform.position, target.transform.position);
         if (distance < attackRange)
         {
+            float rangeDiff = attackRange / 3;
+            attackRange += rangeDiff;
             if (attackTimer > 0f) { target = null; return; }
+
+            Vector3 angleDiff = target.transform.position - transform.position;
+            float angle = Mathf.Atan2(angleDiff.z, angleDiff.x);
+            angle = angle / Mathf.PI * 180;
+            angle = -angle + 90;
+            gameObject.transform.rotation = Quaternion.Euler(0, angle, 0);
 
             attackTimer = attackTime / character.GetStats(StatsType.AttackSpeed).fvalue;
 
             charMovenent.Stop();
 
-            target.TakeDamage(character, 1);
             animate.play_attack(AttackType.AUTO_ATTACK);
+            if (projectile != null) { projectile.SetActive(false); projectile.SetActive(true); }
+            else target.TakeDamage(character, 1);
 
             target = null;
+            attackRange -= rangeDiff;
         }
         else
         {

@@ -3,7 +3,17 @@ guid: 46adddfaa64bf8848851e3c8f235ae6c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DwarwenMateraial
+    second: {fileID: 2100000, guid: 1858bdfc5d1d9a34abf7f797d0b79342, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Dwarf
+    second: {fileID: 2800000, guid: f4d2784e8d374d945a4fff9a90e9e6aa, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

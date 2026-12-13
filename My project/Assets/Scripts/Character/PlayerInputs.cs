@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+
 public class PlayerInputs : MonoBehaviour
 {
     [SerializeField] MouseInput mouseInput;

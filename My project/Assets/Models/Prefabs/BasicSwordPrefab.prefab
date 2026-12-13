@@ -93,9 +93,11 @@ MonoBehaviour:
   type: 2
   name: Basic Sword
   description: Handcrafted iron sword. Decent way to start.
+  prizetag: 10
   attack: 10
   health: 0
   defence: 0
   attack_speed: 0
   movement_speed: 0
   isHovering: 0
+  isPurchasable: 0

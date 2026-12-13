@@ -7,38 +7,88 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: BlackSmithMaterial
+    second: {fileID: 2100000, guid: 46d76362616a57c4a9a22769b5e2498c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: GrassGroundMaterial
-    second: {fileID: 2100000, guid: 3bb11a3c37203a54b85f176cc5fbbaa5, type: 2}
+    second: {fileID: 2100000, guid: f6894fc3d9b71cc4ab7d69f7ac0f1981, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HouseWallMaterial
+    second: {fileID: 2100000, guid: 7c33f0dfee96f3748be896b28f11d46a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MansionGroundMaterial
+    second: {fileID: 2100000, guid: a0924374fb532fa4a988d75bf93df3b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: aeff0192b65223d478e9eb1737f79f6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tree2Material
+    second: {fileID: 2100000, guid: 78095387a317d774ca9a4324b457f82c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: TreeMaterial
-    second: {fileID: 2100000, guid: a831bbdd7d3fabb4d8f57d80411a0092, type: 2}
+    second: {fileID: 2100000, guid: b220ab03a2071364cace9548d3705685, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: WallMaterial
-    second: {fileID: 2100000, guid: 0526153a3bfe4684aa3d39e6670adda5, type: 2}
+    second: {fileID: 2100000, guid: 59353a049fbacaf4ca18d0bd0b79bdc0, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: WaterMaterial
-    second: {fileID: 2100000, guid: cf610c02bf410bd4187e43cf9fb0d9cc, type: 2}
+    second: {fileID: 2100000, guid: 391fed306eaad6c44ad62591a55753e9, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BlackSmith
+    second: {fileID: 2800000, guid: 74c8f06cef0828f478423c80fb78dc9c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: castleWall
+    second: {fileID: 2800000, guid: 80ff94bebf7e56c4e8dd899cf3862ca0, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: grass3
-    second: {fileID: 2800000, guid: 37cf3330986370b4399468eaf071b52c, type: 3}
+    second: {fileID: 2800000, guid: 3a3431be544c51941b8c423e4f37c76d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: house_part
+    second: {fileID: 2800000, guid: 79c82df63befb614c937e6440d63eca8, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: stone_wall3
-    second: {fileID: 2800000, guid: f29b504f53f081a47ae9ba0b4248a3d5, type: 3}
+    second: {fileID: 2800000, guid: a7755097c87e5f043b91e446bd5ad7ae, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: tree
+    second: {fileID: 2800000, guid: 3ba3f23f1cfcd0248ab9d33af16d8e49, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: tree texture3
-    second: {fileID: 2800000, guid: d7833a052cb26454dade3ad138e27692, type: 3}
+    second: {fileID: 2800000, guid: 9d751ff58af2b20478b97812c4c7f133, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: tree2
+    second: {fileID: 2800000, guid: a42a1e5788fd98c45bceb07ec433a3fa, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

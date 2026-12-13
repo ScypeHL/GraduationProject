@@ -14,6 +14,7 @@ public class DetailPanelController : MonoBehaviour
     [SerializeField] GameObject statsPanel;
     [SerializeField] GameObject hud;
     [SerializeField] InventoryGrid invGrid;
+    [SerializeField] InventoryGrid merchGrid;
 
     AbilityUpgradeSlot[] comps;
 
@@ -32,7 +33,8 @@ public class DetailPanelController : MonoBehaviour
 
     void FixedUpdate()
     {
-        for (int i = 0; i < comps.Length; i++) 
+        int i;
+        for (i = 0; i < comps.Length; i++) 
         {
             if (comps[i].isHovering)
             {
@@ -48,14 +50,36 @@ public class DetailPanelController : MonoBehaviour
         }
         if (invGrid.activationTrigger) 
         {
-            if (invGrid.is_there_item(Input.mousePosition)) 
+            for (i = 0; i < invGrid.transform.childCount - 1; i++)
             {
-                show();
-                InventoryItem temp = invGrid.itemMap[invGrid.selectedCell.x, invGrid.selectedCell.y];
-                title.text = temp.name;
-                description.text = temp.description;
-                move_panel();
-                return;
+                InventoryItem temp = invGrid.get_child(i).GetComponent<InventoryItem>();
+                if (temp.isHovering)
+                {
+                    show();
+                    title.text = temp.name;
+                    description.text = temp.description;
+                    damageScale.text = "Attack: " + temp.attack.ToString();
+                    cooldown.text = "Prize Tag: " + temp.prizetag.ToString();
+                    move_panel();
+                    return;
+                }
+            }
+        }
+        if (merchGrid.activationTrigger)
+        {
+            for (i = 0; i < merchGrid.transform.childCount - 1; i++)
+            {
+                InventoryItem temp = merchGrid.get_child(i).GetComponent<InventoryItem>();
+                if (temp.isHovering)
+                {
+                    show();
+                    title.text = temp.name;
+                    description.text = temp.description;
+                    damageScale.text = "Attack: " + temp.attack.ToString();
+                    cooldown.text = "Prize Tag: " + temp.prizetag.ToString();
+                    move_panel();
+                    return;
+                }
             }
         }
         else { hide(); }

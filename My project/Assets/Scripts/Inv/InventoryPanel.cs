@@ -14,6 +14,6 @@ public class InventoryPanel : MonoBehaviour
 
     void Update()
     {
-        moneyText.text = inv.money.ToString();
+        moneyText.text = "Money: " + inv.money.ToString();
     }
 }

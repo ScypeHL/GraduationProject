@@ -7,19 +7,22 @@ public class UIPanelManager : MonoBehaviour
     [SerializeField] GameObject invPanel;
     [SerializeField] GameObject questPanel;
     [SerializeField] GameObject statPanel;
-    [SerializeField] GameObject rightClickMenu;
     [SerializeField] GameObject merchantPanel;
     public GameObject textBubble;
     [SerializeField] InventoryGrid invGrid;
     [SerializeField] InventoryGrid merchantGrid;
-    public GameObject detailPanel;
-    
+    [Header("Right Click")]
+    [SerializeField] GameObject rightClickMenu;
+    GameObject purchaseButton;
+
     public static UIPanelManager instance;
 
     private void Start()
     {
         instance = this;
         PlayerInputs.instance.onRightClick += OpenRightClickMenu;
+        purchaseButton = rightClickMenu.gameObject.transform.GetChild(2).gameObject;
+        purchaseButton.SetActive(false);
         rightClickMenu.SetActive(false);
     }
 
@@ -45,33 +48,28 @@ public class UIPanelManager : MonoBehaviour
         }
         if (merchantGrid.activationTrigger) 
         {
+            purchaseButton.SetActive(true);
             execute_right_click(merchantGrid);
         }
     }
 
     public void execute_right_click(InventoryGrid grid) 
     {
-        if (grid.state == InventoryGridState.DEFAULT)
-        {/*
-            if (invGrid.weaponCell.GetComponent<GridCellComponent>().interact()) 
-            {
-                invGrid.state = InventoryGridState.RIGHT_CLICK;
-                rightClickMenu.transform.position = new Vector3(Input.mousePosition.x + 96, Input.mousePosition.y - 24, 0);
-                rightClickMenu.SetActive(true);
-            }*/
+        if (grid.state == GridState.DEFAULT)
+        {
             if (grid.is_there_item(Input.mousePosition))
             {
-                grid.state = InventoryGridState.RIGHT_CLICK;
+                grid.state = GridState.RIGHT_CLICK;
                 rightClickMenu.transform.position = new Vector3(Input.mousePosition.x + 96, Input.mousePosition.y - 24, 0);
                 rightClickMenu.SetActive(true);
             }
         }
-        else { grid.state = InventoryGridState.DEFAULT; rightClickMenu.SetActive(false); }
+        else { grid.state = GridState.DEFAULT; rightClickMenu.SetActive(false); purchaseButton.SetActive(false); }
     }
 
     public void CloseRightClickMenu() 
     {
-        invGrid.state = InventoryGridState.DEFAULT;
+        invGrid.state = GridState.DEFAULT;
         rightClickMenu.SetActive(false);
     }
 }

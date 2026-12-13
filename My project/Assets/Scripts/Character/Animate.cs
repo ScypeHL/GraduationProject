@@ -14,7 +14,7 @@ public enum AttackType
 
 public class Animate : MonoBehaviour
 {
-    Animator animator;
+    Animator[] animator;
     NavMeshAgent agent;
     Character character;
 
@@ -25,7 +25,7 @@ public class Animate : MonoBehaviour
 
     private void Awake()
     {
-        animator = GetComponentInChildren<Animator>();
+        animator = GetComponentsInChildren<Animator>();
         agent = GetComponent<NavMeshAgent>();
         character = GetComponent<Character>();
         if(GetComponentInParent<PlayerInputs>() != null) ability1Effect.SetActive(false);
@@ -40,18 +40,21 @@ public class Animate : MonoBehaviour
         if (character.isDead == false)
         {
             float motion = agent.velocity.magnitude;
-            animator.SetFloat("motion", motion);
+            for(int i = 0; i < animator.Length; i++) animator[i].SetFloat("motion", motion);
         }
         else 
         {
-            animator.SetBool("death", character.isDead);
+            for (int i = 0; i < animator.Length; i++) animator[i].SetBool("death", character.isDead);
         }
     }
 
     public void play_attack(AttackType type) 
     {
-        animator.SetInteger("attackID", (int)type);
-        animator.SetTrigger("attack");
+        for (int i = 0; i < animator.Length; i++) 
+        { 
+            animator[i].SetInteger("attackID", (int)type); 
+            animator[i].SetTrigger("attack"); 
+        }
         if (GetComponentInParent<PlayerInputs>() != null && (int)type == 1) ability1Effect.SetActive(true);
     }
 

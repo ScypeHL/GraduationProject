@@ -96,13 +96,22 @@ public class QuestManager : MonoBehaviour
             "Search Continues", 
             "Look for the hero!", 
             20,
-            arc1quests[1]));
+            arc1quests[3]));
+
+        arc1quests.Add(new Quest(
+            "Dummy",
+            "Test",
+            0,
+            arc1quests[4]));
 
         arc1quests[0].isActive = true;
     }
 
     private void FixedUpdate()
     {
+        print(arc1quests[4].isDone);
+        print("Bee: " + arc1quests[3].isDone);
+
         title.text = "";
         description.text = "";
         state.text = "";
@@ -164,31 +173,44 @@ public class QuestManager : MonoBehaviour
         }
     }
 
-    public void end_quest(int quest) 
+    public void end_quest(List<int> quests) 
     {
-        if (arc1quests[quest].isDone) return;
-        if (arc1quests[quest].isActive) 
+        for (int q = 0; q < quests.Count; q++) 
         {
-            if (arc1quests[quest].endCondition == Quest.EndCondition.INTERACT) 
-            {
-                arc1quests[quest].isActive = false;
-                arc1quests[quest].isDone = true;
+            int quest = quests[q];
 
-                for (int i = 0; i < arc1quests.Count; i++)
+            if (!arc1quests[quest].isDone)
+            {
+                if (arc1quests[quest].isActive)
                 {
-                    if (arc1quests[i].dependency == arc1quests[quest])
+                    if (arc1quests[quest].endCondition == Quest.EndCondition.INTERACT)
                     {
-                        arc1quests[i].dependency.isActive = true;
+                        arc1quests[quest].isActive = false;
+                        arc1quests[quest].isDone = true;
+
+                        for (int i = 0; i < arc1quests.Count; i++)
+                        {
+                            if (arc1quests[i].dependency == arc1quests[quest])
+                            {
+                                arc1quests[i].dependency.isActive = true;
+                            }
+                        }
                     }
                 }
+                if (arc1quests[quest].dependency.isActive)
+                {
+                    arc1quests[quest].dependency.isActive = false;
+                    arc1quests[quest].dependency.isDone = true;
+                    arc1quests[quest].isActive = true;
+                    reward_player(arc1quests[quest].dependency);
+                }
+                if (arc1quests[quest].dependency == null)
+                {
+                    arc1quests[quest].isDone = true;
+                    arc1quests[quest].isActive = false;
+                    arc1quests[quest].dependency.isActive = true;
+                }
             }
-        }
-        if (arc1quests[quest].dependency.isActive) 
-        {
-            arc1quests[quest].dependency.isActive = false;
-            arc1quests[quest].dependency.isDone = true;
-            arc1quests[quest].isActive = true;
-            reward_player(arc1quests[quest].dependency);
         }
     }
 

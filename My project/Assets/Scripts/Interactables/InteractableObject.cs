@@ -1,4 +1,5 @@
 using System;
+using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 
@@ -9,7 +10,8 @@ public enum InteractableObjectType
     MONEY,
     PORTAL,
     NPC,
-    MERCHANT
+    MERCHANT,
+    END
 }
 
 public class InteractableObject : MonoBehaviour
@@ -47,12 +49,16 @@ public class InteractableObject : MonoBehaviour
             case InteractableObjectType.MERCHANT:
                 GameManager.instance.GetComponent<UIPanelManager>().OpenMerchantPanel();
                 break;
+            case InteractableObjectType.END:
+                print("end_intr");
+                GameSceneManager.instance.End();
+                break;
         }
     }
 
     public void PickUpObject(Inventory inv)
     {
-        inv.AddMoney(5);
+        inv.AddMoney(Int32.Parse(massage));
         Debug.Log("Picked up! Current Money: " + inv.money);
         Destroy(gameObject);
         //gameObject.SetActive(false);

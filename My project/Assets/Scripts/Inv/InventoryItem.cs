@@ -10,6 +10,7 @@ public class InventoryItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public string name;
     public string description;
+    public int prizetag;
 
     public int attack;
     public int health;
@@ -18,6 +19,7 @@ public class InventoryItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     public float movement_speed;
 
     public bool isHovering;
+    public bool isPurchasable;
 
     public void OnPointerEnter(PointerEventData eventData)
     {
