@@ -13,6 +13,7 @@ public class UIPanelManager : MonoBehaviour
     [SerializeField] InventoryGrid merchantGrid;
     [Header("Right Click")]
     [SerializeField] GameObject rightClickMenu;
+    [SerializeField] GameObject damagePanel;
     GameObject purchaseButton;
 
     public static UIPanelManager instance;
@@ -24,6 +25,7 @@ public class UIPanelManager : MonoBehaviour
         purchaseButton = rightClickMenu.gameObject.transform.GetChild(2).gameObject;
         purchaseButton.SetActive(false);
         rightClickMenu.SetActive(false);
+        OpenInventoryPanel();
     }
 
     private void Update()
@@ -39,6 +41,7 @@ public class UIPanelManager : MonoBehaviour
     public void OpenQuestPanel() { questPanel.SetActive(!questPanel.activeInHierarchy); invPanel.SetActive(false); }
     public void OpenTextBubble() { textBubble.SetActive(!textBubble.activeInHierarchy); }
     public void OpenMerchantPanel() { merchantPanel.SetActive(!merchantPanel.activeInHierarchy); invPanel.SetActive(false); questPanel.SetActive(false); merchantGrid.activationTrigger = !merchantGrid.activationTrigger; }
+    public void OpenDamagePanel() { damagePanel.SetActive(true); damagePanel.GetComponent<DamagePanel>().trigger(); }
 
     public void OpenRightClickMenu() 
     {

@@ -1,8 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
-using Unity.VisualScripting;
-using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -39,7 +35,7 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     bool isUniqueCellsExist = true;
     GridCellComponent selectedEquipCell;
 
-    public InventoryItem[,] itemMap = null;
+    public InventoryItem[,] itemMap;
     public List<GameObject> itemPrefab;
 
 
@@ -59,7 +55,7 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         {
             GameObject prefab = Instantiate(itemPrefab[i]);
             InventoryItem item = prefab.GetComponent<InventoryItem>();
-            PlaceItem(item, i + 1, 0);
+            PlaceItem(item, i % itemPrefab.Count , (int)(i / itemPrefab.Count));
         }
     }
 
@@ -76,7 +72,7 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             }
 
             if (selectedItemRect != null) { selectedItemRect.position = Input.mousePosition; }
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) && is_there_item(Input.mousePosition))
             {
                 selectedCell = GetCellPos(Input.mousePosition);
                 if (selectedItem == null)
@@ -89,10 +85,13 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
                 }
                 else
                 {
-                    if (itemMap[selectedCell.x, selectedCell.y] != null) { return; }
-                    PlaceItem(selectedItem, selectedCell.x, selectedCell.y);
-                    selectedItem = null;
-                    selectedItemRect = null;
+                    print(itemMap[selectedCell.x, selectedCell.y]);
+                    if (itemMap[selectedCell.x, selectedCell.y] == null) 
+                    {
+                        PlaceItem(selectedItem, selectedCell.x, selectedCell.y);
+                        selectedItem = null;
+                        selectedItemRect = null;
+                    }
                 }
             }
         }
@@ -144,13 +143,11 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public void StackItem(InventoryItem item)
     {
-        PlaceItem(item, 0, 0);
-        
-        for (int w = 0; w < GRID_WIDTH; w++) 
+        for (int h = 0; h < GRID_HEIGHT; h++) 
         {
-            for (int h = 0; h < GRID_HEIGHT; h++) 
+            for (int w = 0; w < GRID_WIDTH; w++) 
             {
-                print(itemMap[w, h]);
+                if (itemMap[w, h] == null) { PlaceItem(item, w, h); return; }
             }
         }
     }
@@ -214,7 +211,6 @@ public class InventoryGrid : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public void unequip_item()
     {
-        if (selectedItem.type == CellType.POTION) return;
         for (int h = 0; h < GRID_HEIGHT; h++) 
         {
             for (int w = 0; w < GRID_WIDTH; w++)

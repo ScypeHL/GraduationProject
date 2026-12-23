@@ -11,9 +11,11 @@ public class ExecutePurchase : MonoBehaviour
         InventoryItem item = grid.itemMap[grid.selectedCell.x, grid.selectedCell.y];
 
         if (PlayerInputs.instance.gameObject.GetComponent<Inventory>().money >= item.prizetag) 
-        { 
+        {
+            invGrid.GetComponent<InventoryGrid>().activationTrigger = true;
             invGrid.GetComponent<InventoryGrid>().StackItem(item);
             PlayerInputs.instance.gameObject.GetComponent<Inventory>().money -= item.prizetag;
+            invGrid.GetComponent<InventoryGrid>().activationTrigger = false;
         }
 
         UIPanelManager.instance.OpenRightClickMenu();

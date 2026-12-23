@@ -10,23 +10,13 @@ public class NPCBehaviour : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI text; 
     [HideInInspector] public bool isInteracting = false;
-    public int index = 0;
+    [HideInInspector] public int index = 0;
     public List<int> questHoldingID;
+    [SerializeField] Dialogues dialogues;
 
-    [SerializeField] string path;
-    private string file;
-    private string[] tokens;
-
-
-    public string get_dialogue(int storyID)
-    {
-        return tokens[storyID];
-    }
 
     private void Start()
     {
-        file = File.ReadAllText(path);
-        tokens = file.Split('@');
         text = GameManager.instance.GetComponent<UIPanelManager>().textBubble.GetComponentInChildren<TextMeshProUGUI>();
         text.text = "";
         index++;
@@ -39,9 +29,9 @@ public class NPCBehaviour : MonoBehaviour
 
     public void Story()
     {
-        if (index < tokens.Length)
+        if (index < dialogues.dialogues.Count)
         {
-            text.text = tokens[index];
+            text.text = dialogues.dialogues[index];
         }
         else
         {

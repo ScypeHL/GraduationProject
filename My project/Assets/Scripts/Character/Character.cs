@@ -166,8 +166,10 @@ public class Character : MonoBehaviour
 
     public void TakeDamage(Character character, float scaling)
     {
+        GetComponent<Animate>().get_hit();
         int totalDamage = (int)(Math.Clamp(character.GetStats(StatsType.Damage).value + character.GetAttribute(AttributeType.Strenght).value - statsGroup.statsValue[(int)StatsType.Armor].value, 1, 9999) * scaling);
         statsGroup.statsValue[(int)StatsType.Health].value -= totalDamage;
+        if (gameObject.GetComponent<PlayerInputs>() != null) { UIPanelManager.instance.OpenDamagePanel(); }
         IsDead(character);
     }
 
@@ -175,8 +177,13 @@ public class Character : MonoBehaviour
     {
         if (GetStats(StatsType.Health).value <= 0) 
         {
+            GetComponent<Animate>().stop_particles();
+            ParticleSystem.MainModule particleMain = GetComponentInChildren<ParticleSystem>().main;
+            particleMain.duration = 2;
+            GetComponent<Animate>().get_hit();
             isDead = true;
             character.AddToStats(StatsType.XP, GetStats(StatsType.XP).value);
+            if(character.gameObject.GetComponent<Inventory>() != null) character.gameObject.GetComponent<Inventory>().money += (int)(GetStats(StatsType.XP).value / 2);
             GetComponent<CharacterDeathHandler>().Disable();
         }
     }

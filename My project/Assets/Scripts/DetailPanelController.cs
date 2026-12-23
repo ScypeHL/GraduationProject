@@ -38,12 +38,21 @@ public class DetailPanelController : MonoBehaviour
         {
             if (comps[i].isHovering)
             {
+                switch (comps[i].type) 
+                {
+                    case UpgradeType.BASIC:
+                        AbilityUpgradeSlot temp = comps[i].GetComponent<AbilityUpgradeSlot>();
+                        title.text = temp.ability.name;
+                        description.text = temp.ability.description;
+                        damageScale.text = "Damage Scale: " + temp.ability.damageScale.ToString();
+                        cooldown.text = "Cooldown: " + temp.ability.cooldown.ToString();
+                        break;
+                    case UpgradeType.ADVANCED:
+                        title.text = comps[i].title;
+                        description.text = comps[i].description;
+                        break;
+                }
                 show();
-                AbilityUpgradeSlot temp = comps[i].GetComponent<AbilityUpgradeSlot>();
-                title.text = temp.ability.name;
-                description.text = temp.ability.description;
-                damageScale.text = "Damage Scale: " + temp.ability.damageScale.ToString();
-                cooldown.text = "Cooldown: " + temp.ability.cooldown.ToString();
                 move_panel();
                 return;
             }
@@ -56,7 +65,7 @@ public class DetailPanelController : MonoBehaviour
                 if (temp.isHovering)
                 {
                     show();
-                    title.text = temp.name;
+                    title.text = temp.Name;
                     description.text = temp.description;
                     damageScale.text = "Attack: " + temp.attack.ToString();
                     cooldown.text = "Prize Tag: " + temp.prizetag.ToString();
@@ -73,7 +82,7 @@ public class DetailPanelController : MonoBehaviour
                 if (temp.isHovering)
                 {
                     show();
-                    title.text = temp.name;
+                    title.text = temp.Name;
                     description.text = temp.description;
                     damageScale.text = "Attack: " + temp.attack.ToString();
                     cooldown.text = "Prize Tag: " + temp.prizetag.ToString();
@@ -88,7 +97,9 @@ public class DetailPanelController : MonoBehaviour
 
     public void move_panel() 
     {
-        Vector3 temp = new Vector3(Input.mousePosition.x + 170, Input.mousePosition.y + 150, gameObject.transform.position.z);
+        Vector3 temp;
+        if (Input.mousePosition.x < 960) { temp = new Vector3(Input.mousePosition.x + 170, Input.mousePosition.y + 170, gameObject.transform.position.z); }
+        else { temp = new Vector3(Input.mousePosition.x - 170, Input.mousePosition.y + 170, gameObject.transform.position.z); }
         image.transform.position = temp; 
     }
 

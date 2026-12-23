@@ -8,7 +8,7 @@ public class InventoryItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public CellType type;
 
-    public string name;
+    public string Name;
     public string description;
     public int prizetag;
 

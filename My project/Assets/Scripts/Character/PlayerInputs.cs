@@ -15,6 +15,7 @@ public class PlayerInputs : MonoBehaviour
     public event Action onRightClick;
 
     private bool abilityTrigger = false;
+    public bool isAvailable = true;
 
     private void Awake()
     {
@@ -34,6 +35,7 @@ public class PlayerInputs : MonoBehaviour
             abilityTrigger = false;
         }
         if (EventSystem.current.IsPointerOverGameObject()) { return; }
+        if (!isAvailable) return;
         if (Input.GetMouseButtonDown(0))
         {
             if (attackInput.AttackCheck())
@@ -59,6 +61,10 @@ public class PlayerInputs : MonoBehaviour
         { 
             MouseInput.instance.fixedCam = !MouseInput.instance.fixedCam; 
             if (MouseInput.instance.fixedCam == true) MouseInput.instance.reset_camera(); 
+        }
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            gameObject.GetComponent<Inventory>().money += 10;
         }
 
         if (Input.GetKey(KeyCode.Q)) { hitbox.show_marker(1); abilityTrigger = true; }

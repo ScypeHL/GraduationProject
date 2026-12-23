@@ -16,7 +16,6 @@ public class MainMenuController : MonoBehaviour
 
     public void play() 
     {
-        print("hello");
         SceneManager.LoadSceneAsync("Essential", LoadSceneMode.Single);
     }
 

@@ -22,7 +22,7 @@ public class AbilityUpgradeSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     private void Start() 
     {
-        ability = detailPanel.hitbox.abilities.get_ability(id);
+        if (id > 0) ability = detailPanel.hitbox.abilities.get_ability(id);
         if (underlineText != null && ability == null) underlineText.GetComponent<CanvasRenderer>().SetAlpha(0f);
         if (ability != null) { title = ability.name; description = ability.description; underlineText.text = "Level 1"; }
     }

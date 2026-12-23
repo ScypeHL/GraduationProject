@@ -1,13 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq.Expressions;
-using Unity.VisualScripting;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.UIElements;
-using static AbilityList;
-using static Animate;
 
 public class AbilityHitboxController : MonoBehaviour
 {
@@ -44,6 +35,7 @@ public class AbilityHitboxController : MonoBehaviour
     private void Update() 
     {
         abilities.apply_cooldown_reduction();
+        check_long_attack_interval(ability);
     }
 
     public AbilityList get_abilities() 
@@ -71,16 +63,17 @@ public class AbilityHitboxController : MonoBehaviour
 
     public void ExecuteAbility(int id)
     {
+        ability = get_ability(id);
         if (ability.cooldownRemain <= 0)
         {
-            ability = get_ability(id);
+            set_hitbox_placement(ability);
+            ability.isApplied = true;
             animate.play_attack((AttackType)id);
             character.transform.rotation = Quaternion.Euler(0, -angle + 90, 0);
             gameObject.transform.localRotation = Quaternion.Euler(0, 0, 0);
 
             abilities.set_cooldown_remain(ability);
             collider.size = new Vector3(ability.w, collider.size.y, ability.h);
-            collider.center = new Vector3(collider.center.x, collider.center.y, ability.h / 2);
             collider.enabled = true;
             /*if(id == 4) character.gameObject.transform.position = new Vector3(
                 character.gameObject.transform.localPosition.x + 1,
@@ -104,10 +97,20 @@ public class AbilityHitboxController : MonoBehaviour
         ability = get_ability(id);
         marker.gameObject.SetActive(true);
         marker.transform.localScale = new Vector3(ability.w, ability.h, 1);
-        marker.transform.localPosition = new Vector3(
-            marker.transform.localPosition.x,
-            ability.h / 2,
-            marker.transform.localPosition.z);
+        
+        if (ability.hitboxPlacement == HitboxPlacement.CENTRAL)
+        {
+            marker.transform.localPosition = new Vector3(
+                marker.transform.localPosition.x,
+                0,
+                marker.transform.localPosition.z);
+        }else
+        {
+            marker.transform.localPosition = new Vector3(
+                marker.transform.localPosition.x,
+                ability.h / 2,
+                marker.transform.localPosition.z);
+        }
     }
 
     public void hide_marker() 
@@ -115,11 +118,42 @@ public class AbilityHitboxController : MonoBehaviour
         marker.SetActive(false);
     }
 
+    public void check_long_attack_interval(Ability ability) 
+    {
+        abilities.execute_ability_overtime();
+        if (ability != null) animate.set_bool("isStillAttacking", ability.isApplied);
+        if (ability != null && ability.hitboxTrigger)
+        {
+            print("attacked!");
+            set_hitbox_placement(ability);
+            collider.size = new Vector3(ability.w, collider.size.y, ability.h);
+            collider.enabled = true;
+            ability.hitboxTrigger = false;
+        }
+    }
+
+    public void set_hitbox_placement(Ability ability)
+    {
+        switch (ability.hitboxPlacement)
+        {
+            case HitboxPlacement.FORWARD:
+                collider.center = new Vector3(0, 0f, ability.h / 2);
+                break;
+            case HitboxPlacement.CENTRAL:
+                collider.center = new Vector3(0, 0f, 0);
+                break;
+            default:
+                print("Leaked out of switch in AbilityHitboxController");
+                break;
+        }
+    }
+
     void OnCollisionEnter(Collision collision)
     {
+        if (collision.gameObject.GetComponent<Character>() == null) return;
         enemycharacter = collision.gameObject.GetComponent<Character>();
         if (collision.gameObject.GetComponent<PlayerInputs>() == null) 
-        { 
+        {
             enemycharacter.TakeDamage(character, ability.damageScale);
         }
         collider.enabled = false;

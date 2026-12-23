@@ -109,9 +109,6 @@ public class QuestManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        print(arc1quests[4].isDone);
-        print("Bee: " + arc1quests[3].isDone);
-
         title.text = "";
         description.text = "";
         state.text = "";

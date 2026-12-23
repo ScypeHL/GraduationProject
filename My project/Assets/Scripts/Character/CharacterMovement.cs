@@ -8,10 +8,14 @@ public class CharacterMovement : MonoBehaviour
     Character character;
     [SerializeField] MouseInput mouseInput;
 
+    Animator animator;
+    public float time;
+
     private void Awake() 
     {
         agent = GetComponent<NavMeshAgent>();
         character = GetComponent<Character>();
+        animator = GetComponentInChildren<Animator>();
     }
 
     private void Update()
@@ -29,6 +33,7 @@ public class CharacterMovement : MonoBehaviour
 
     public void SetDestination(Vector3 destinationPos) 
     {
+        animator.speed = agent.speed / 5;
         agent.isStopped = false;
         agent.SetDestination(destinationPos);
     }
